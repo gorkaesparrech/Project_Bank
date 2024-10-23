@@ -171,15 +171,18 @@ namespace ProyectoBanco
                                 }
                                 else
                                 {
+                                    Console.WriteLine("");
                                     Console.WriteLine("Por favor, introduce Si o No");
                                 }
 
                             }
                             catch
                             {
+                                Console.WriteLine("");
                                 Console.WriteLine("Por favor, introduce Si o No");
                             }
                         }
+                        Console.Clear();
                     }
                 }
             }
