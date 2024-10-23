@@ -17,9 +17,9 @@ namespace ProyectoBanco
             };
 
             bool session = true;
-            int positionUser = 0;
-            int positionPin = 0;
-            int idSession;
+            bool iniciarSesion = false;
+            int positionUser = -40;
+            int positionPin = -25;
 
             string selectedUser;
             string selectedPin;
@@ -40,12 +40,16 @@ namespace ProyectoBanco
             {
                 try
                 {
+                    positionUser = -40;
+                    positionPin = -25;
+
                     Console.WriteLine("Introduce el usuario");
-                    selectedUser = Console.ReadLine();
+                    selectedUser =  Console.ReadLine();
 
                     Console.WriteLine("Introduce el pin");
                     selectedPin = Console.ReadLine();
                     contador = 0;
+
                     foreach (string u in users)
                     {
                         contador++;
@@ -59,12 +63,26 @@ namespace ProyectoBanco
                         if (p == selectedPin)
                             positionPin = contador;
                     }
+
+                    if(positionPin == positionUser)
+                    {
+                        iniciarSesion = true;
+                    }
+                    else
+                    {
+                        Console.WriteLine("El usuario o la contraseña son incorectos");
+                    }
                     
                 }
                 catch(Exception ex)
                 {
                     Console.WriteLine("Ha habido un error: " + ex);
                 }
+
+                Console.Clear();
+
+                if (iniciarSesion)
+                {
                     while (salir == false)
                     {
                         salir2 = false;
