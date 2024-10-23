@@ -1,0 +1,171 @@
+﻿using System.Data.SqlTypes;
+
+namespace ProyectoBanco
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            List<List<string>> listTransactions = new List<List<string>>();
+            List<string> users = new List<string>()
+            {
+                "Federico", "Tasio", "Raul"
+            };
+            List<string> pins = new List<string>()
+            {
+                "1111", "1234", "4444"
+            };
+
+            bool session = true;
+            int positionUser = 0;
+            int positionPin = 0;
+            int idSession;
+
+            string selectedUser;
+            string selectedPin;
+
+            bool salir = false;
+            bool salir2 = false;
+
+            int option;
+            string option2;
+
+            float money = 1000;
+            float income;
+            float outcome;
+
+            int contador;
+
+            while (session)
+            {
+                try
+                {
+                    Console.WriteLine("Introduce el usuario");
+                    selectedUser = Console.ReadLine();
+
+                    Console.WriteLine("Introduce el pin");
+                    selectedPin = Console.ReadLine();
+                    contador = 0;
+                    foreach (string u in users)
+                    {
+                        contador++;
+                        if (u == selectedUser)
+                            positionUser = contador;
+                    }
+                    contador = 0;
+                    foreach(string p in pins)
+                    {
+                        contador++;
+                        if (p == selectedPin)
+                            positionPin = contador;
+                    }
+                    
+                }
+                catch(Exception ex)
+                {
+                    Console.WriteLine("Ha habido un error: " + ex);
+                }
+                    while (salir == false)
+                    {
+                        salir2 = false;
+
+                        Console.WriteLine("=============================");
+                        Console.WriteLine("Banco");
+                        Console.WriteLine("1 - Income");
+                        Console.WriteLine("2 - Outcome");
+                        Console.WriteLine("3 - Mostrar outcome e income");
+                        Console.WriteLine("4 - Mostrar income");
+                        Console.WriteLine("5 - Mostrar outcome");
+                        Console.WriteLine("6 - Mostrar dinero actual");
+                        Console.WriteLine("7 - Exit");
+                        Console.WriteLine("=============================");
+
+                        try
+                        {
+                            option = int.Parse(Console.ReadLine());
+                            switch (option)
+                            {
+                                case 1:
+                                    Console.WriteLine("Introduce el dinero a tu cuenta");
+                                    income = int.Parse(Console.ReadLine());
+                                    money = +income;
+                                    listTransactions[positionUser].Add("Income, " + income);
+                                    break;
+
+                                case 2:
+                                    Console.WriteLine("Saca dinero de tu cuenta");
+                                    outcome = int.Parse(Console.ReadLine());
+                                    money = -outcome;
+                                    listTransactions[positionUser].Add("Outcome, " + outcome);
+                                    break;
+
+                                case 3:
+                                    foreach (string num in listTransactions[positionUser])
+                                    {
+                                        if (num.StartsWith("I"))
+                                        {
+                                            Console.WriteLine(num.ToString());
+                                        }
+                                    }
+                                    break;
+
+                                case 4:
+                                    foreach (string num in listTransactions[positionUser])
+                                    {
+                                        if (num.StartsWith("O"))
+                                        {
+                                            Console.WriteLine(num.ToString());
+                                        }
+                                    }
+                                    break;
+
+                                case 5:
+                                    break;
+
+                                case 6:
+                                    Console.WriteLine("Dinero total: " + money);
+                                    break;
+
+                                case 7:
+                                    salir = true;
+                                    break;
+                            }
+                        }
+                        catch (Exception e)
+                        {
+                            Console.WriteLine("El dato introducido no es correcto, por favor, introduzcalo de nuevo.");
+                        }
+
+                        while (salir2 == false)
+                        {
+                            Console.WriteLine("Quieres continuar con las operaciones? Si/No");
+                            option2 = Console.ReadLine();
+                            try
+                            {
+                                if (option2 == "Si" || option2 == "si")
+                                {
+                                    salir2 = true;
+                                }
+                                else if (option2 == "No" || option2 == "no")
+                                {
+                                    salir2 = true;
+                                    salir = true;
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Por favor, introduce Si o No");
+                                }
+
+                            }
+                            catch
+                            {
+                                Console.WriteLine("Por favor, introduce Si o No");
+                            }
+                        }
+                    }
+                }
+            }
+            Console.WriteLine("Gracias por confiar en nosotros");
+        }
+    }
+}
