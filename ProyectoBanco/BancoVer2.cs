@@ -2,7 +2,7 @@
 
 namespace ProyectoBanco
 {
-    internal class Program
+    internal class BancoVer2
     {
         static void Main(string[] args)
         {
@@ -40,8 +40,8 @@ namespace ProyectoBanco
             {
                 try
                 {
-                    positionUser = -40;
-                    positionPin = -25;
+                    positionUser = -1;
+                    positionPin = -2;
 
                     Console.WriteLine("Introduce el usuario");
                     selectedUser =  Console.ReadLine();
@@ -52,19 +52,20 @@ namespace ProyectoBanco
 
                     foreach (string u in users)
                     {
-                        contador++;
                         if (u == selectedUser)
                             positionUser = contador;
+                        contador++;
                     }
                     contador = 0;
                     foreach(string p in pins)
                     {
-                        contador++;
                         if (p == selectedPin)
                             positionPin = contador;
+                        contador++;
+
                     }
 
-                    if(positionPin == positionUser)
+                    if (positionPin == positionUser)
                     {
                         iniciarSesion = true;
                     }
