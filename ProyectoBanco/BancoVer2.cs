@@ -16,6 +16,11 @@ namespace ProyectoBanco
                 "1111", "1234", "4444"
             };
 
+            List<float> money = new List<float>()
+            {
+                1000, 5600, 800
+            };
+
             bool session = true;
             bool iniciarSesion = false;
             int positionUser = -40;
@@ -30,7 +35,6 @@ namespace ProyectoBanco
             int option;
             string option2;
 
-            float money = 1000;
             float income;
             float outcome;
 
@@ -84,6 +88,8 @@ namespace ProyectoBanco
 
                 if (iniciarSesion)
                 {
+                    iniciarSesion = false;
+                    salir = false;
                     while (salir == false)
                     {
                         salir2 = false;
@@ -107,14 +113,14 @@ namespace ProyectoBanco
                                 case 1:
                                     Console.WriteLine("Introduce el dinero a tu cuenta");
                                     income = int.Parse(Console.ReadLine());
-                                    money = +income;
+                                    money[positionUser] = +income;
                                     listTransactions[positionUser].Add("Income, " + income);
                                     break;
 
                                 case 2:
                                     Console.WriteLine("Saca dinero de tu cuenta");
                                     outcome = int.Parse(Console.ReadLine());
-                                    money = -outcome;
+                                    money[positionUser] = -outcome;
                                     listTransactions[positionUser].Add("Outcome, " + outcome);
                                     break;
 
@@ -142,7 +148,7 @@ namespace ProyectoBanco
                                     break;
 
                                 case 6:
-                                    Console.WriteLine("Dinero total: " + money);
+                                    Console.WriteLine("Dinero total: " + money[positionUser]);
                                     break;
 
                                 case 7:
